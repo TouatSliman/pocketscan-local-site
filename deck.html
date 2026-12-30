@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>PocketScan Local — Interactive Slide Deck (PPTX)</title>
+  <style>
+    :root {
+      --bg: #0B1113;
+      --surface: #132024;
+      --accent: #5EEAD4;
+      --accent-dark: #0F766E;
+      --text: #EEF5F4;
+      --muted: #9EB3B0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.08); flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid rgba(255,255,255,.16); background: var(--surface); color: var(--text);
+      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.primary { background: var(--accent); color: #051618; border-color: transparent; font-weight: 800; }
+    main {
+      flex: 1; display: grid; place-items: center; padding: 18px;
+    }
+    .stage {
+      width: min(980px, 100%);
+      aspect-ratio: 16 / 9;
+      min-height: 390px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.12);
+      border-top: 6px solid var(--accent);
+      border-radius: 20px;
+      padding: clamp(20px, 4vw, 48px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+    .slide-title { font-size: clamp(1.55rem, 4vw, 2.75rem); font-weight: 900; margin: 10px 0 0; line-height: 1.12; letter-spacing: -.02em; }
+    .subtitle { color: var(--muted); font-size: clamp(.98rem, 2vw, 1.25rem); margin-top: 10px; max-width: 720px; line-height: 1.45; }
+    .cover-head { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
+    .cover-head img { width: clamp(54px, 8vw, 84px); height: clamp(54px, 8vw, 84px); border-radius: 20px; }
+    .bullets { display: grid; gap: 11px; margin: 18px 0 6px; }
+    .bullet {
+      background: rgba(0,0,0,.22); border-left: 4px solid var(--accent);
+      padding: 13px 16px; border-radius: 12px; font-size: clamp(.92rem, 1.6vw, 1.12rem); line-height: 1.4;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 7px; margin-top: 12px; }
+    th { background: var(--accent-dark); color: #fff; text-align: left; padding: 11px 14px; font-size: 13px; }
+    th:first-child { border-radius: 10px 0 0 10px; } th:last-child { border-radius: 0 10px 10px 0; text-align: center; }
+    td { background: rgba(0,0,0,.22); padding: 11px 14px; font-size: clamp(.86rem, 1.4vw, 1rem); }
+    td:first-child { border-radius: 10px 0 0 10px; } td:last-child { border-radius: 0 10px 10px 0; text-align: center; color: var(--accent); font-weight: 800; }
+    td:nth-child(2), th:nth-child(2) { text-align: center; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .plan {
+      background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px; padding: 18px 12px; text-align: center;
+    }
+    .plan.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .plan .pn { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+    .plan .pp { font-size: 1.4rem; font-weight: 900; margin: 6px 0 2px; }
+    .plan .pd { font-size: 12px; color: var(--muted); }
+    .cta {
+      background: var(--accent-dark); border: 1px solid var(--accent);
+      padding: 14px 18px; border-radius: 14px; text-align: center; font-weight: 700; font-size: .95rem;
+    }
+    .stage-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); padding-top: 12px;
+    }
+    .controls {
+      display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 16px 24px; flex-wrap: wrap;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 99px; background: rgba(255,255,255,.22); border: 0; padding: 0; cursor: pointer; }
+    .dot.active { width: 24px; background: var(--accent); }
+    @media (max-width: 680px) {
+      .stage { aspect-ratio: auto; min-height: 470px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="logo.png" alt="" /><span>PocketScan Local</span></a>
+    <div class="actions">
+      <a class="btn" href="index.html">← Back</a>
+      <a class="btn" href="deck.pptx" download>⬇ Download .pptx</a>
+      <a class="btn primary" href="mailto:touat.mustapha001@gmail.com?subject=PocketScan%20Local%20Pro%20License">Order Pro</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </main>
+
+  <div class="controls">
+    <button class="btn" id="prevBtn">← Prev</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="nextBtn">Next →</button>
+    <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
+  </div>
+
+  <script>
+    const DECK = {"name": "PocketScan Local", "tagline": "Zero-Login, Offline PDF Document Scanner for Android", "email": "touat.mustapha001@gmail.com", "plans": [["Monthly", "300 DZD", "30-day offline key"], ["Quarterly", "750 DZD", "90-day offline key"], ["Yearly", "2,500 DZD", "365-day offline key"], ["Lifetime", "5,000 DZD", "Pay once, forever"]], "slides": [{"kicker": "ANDROID UTILITY  •  v1.0.0", "title": "PocketScan Local", "subtitle": "Fast, zero-login, zero-watermark PDF scanning — 100% on your phone.", "bullets": ["Built for students, freelancers, accountants & everyday privacy", "No ads • No cloud uploads • No CAMERA permission needed", "Personal offline Ed25519 license key (email / RIP payment)"], "notes": "Welcome to PocketScan Local — a clean replacement for bloated, watermark-heavy scanning apps."}, {"kicker": "THE PROBLEM", "title": "Why Old Scanner Apps Frustrate Users", "bullets": ["Forced watermarks & aggressive ads on basic PDF scans", "Microsoft Lens retired from Google Play in Feb–Mar 2026", "Weekly subscription traps ($4.99–$6.99/wk) & forced logins", "Private IDs, contracts & receipts uploaded to unknown clouds"], "notes": "Competitor pricing and retirement dates match verified late-2026 research."}, {"kicker": "THE SOLUTION", "title": "Scan Cleanly. Keep Everything Local.", "bullets": ["1-Tap Native On-Device Scanning via Google ML Kit Document Scanner", "Auto edge detection, perspective crop, shadow & stain cleanup", "Multi-page PDF & JPEG export with ZERO watermarks forever", "Works in Airplane Mode after the one-time Play Services module setup"], "notes": "Zero backend servers, zero tracking, instant local vault."}, {"kicker": "BUILT & VERIFIED FEATURES", "title": "Everything You Need in One Fast Vault", "bullets": ["Smart auto-naming (YYYY-MM-DD_Tag) & instant rename", "Local folders & tags (Receipts, IDs, Contracts, Notes)", "On-device OCR text extraction & instant full-text search", "Batch ZIP export, quick share, print & biometric vault lock"], "notes": "All features verified on Android emulator and unit tests."}, {"kicker": "PRIVACY & SECURITY", "title": "Zero Camera Permission. Zero Cloud.", "bullets": ["No CAMERA, location, contacts, SMS or broad storage permissions", "Android Auto Backup disabled (allowBackup=false)", "App-private storage with strict path-traversal rejection", "Offline Ed25519 license verification — zero tracking calls"], "notes": "Merged APK permissions audited with aapt2 dump permissions."}, {"kicker": "FREE VS. PRO", "title": "Honest Free Tier. High-Value Pro.", "table": [["Feature", "Free", "Pro"], ["Unlimited watermark-free scans", "✓", "✓"], ["Multi-page PDF export & share", "✓", "✓"], ["Default folders (3)", "✓", "Unlimited"], ["On-device OCR & full-text search", "—", "✓"], ["Batch ZIP export & biometric lock", "—", "✓"]], "notes": "Core scanning is free forever so users can trust the app before upgrading."}, {"kicker": "GET STARTED TODAY", "title": "Simple Transparent Pro Plans", "pricing": true, "cta": "Open PocketScan Local → tap Pro → Send Email to Order (your Device Code is attached automatically).", "notes": "Reply with RIP/BaridiMob payment and receive your personal PS1. Ed25519 key."}]};
+    let idx = 0;
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function render() {
+      const s = DECK.slides[idx];
+      let body = '';
+      if (idx === 0) {
+        body = `<div>
+          <div class="cover-head"><img src="logo.png" alt="" /><div><div class="kicker">${esc(s.kicker)}</div><h1 class="slide-title">${esc(s.title)}</h1></div></div>
+          <p class="subtitle">${esc(s.subtitle)}</p>
+          <div class="bullets">${s.bullets.map(b => `<div class="bullet">${esc(b)}</div>`).join('')}</div>
+        </div>`;
+      } else if (s.table) {
+        const [head, ...rows] = s.table;
+        body = `<div><div class="kicker">${esc(s.kicker)}</div><h2 class="slide-title">${esc(s.title)}</h2>
+          <table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      } else if (s.pricing) {
+        body = `<div><div class="kicker">${esc(s.kicker)}</div><h2 class="slide-title">${esc(s.title)}</h2>
+          <div class="plans">${DECK.plans.map(([n,p,d]) => `<div class="plan ${n==='Lifetime'?'best':''}"><div class="pn">${esc(n)}</div><div class="pp">${esc(p)}</div><div class="pd">${esc(d)}</div></div>`).join('')}</div>
+          <div class="cta">${esc(s.cta)}</div></div>`;
+      } else {
+        body = `<div><div class="kicker">${esc(s.kicker)}</div><h2 class="slide-title">${esc(s.title)}</h2>
+          <div class="bullets">${s.bullets.map(b => `<div class="bullet">${esc(b)}</div>`).join('')}</div></div>`;
+      }
+
+      document.getElementById('stage').innerHTML = `${body}
+        <div class="stage-foot"><span>${esc(DECK.name)} • Offline • Zero Ads</span><strong style="color:var(--accent)">${idx + 1} / ${DECK.slides.length}</strong></div>`;
+
+      document.getElementById('dots').innerHTML = DECK.slides.map((_, i) =>
+        `<button class="dot ${i===idx?'active':''}" aria-label="Slide ${i+1}" onclick="go(${i})"></button>`
+      ).join('');
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === DECK.slides.length - 1;
+    }
+
+    function go(i) { idx = Math.max(0, Math.min(DECK.slides.length - 1, i)); render(); }
+    document.getElementById('prevBtn').onclick = () => go(idx - 1);
+    document.getElementById('nextBtn').onclick = () => go(idx + 1);
+    document.getElementById('fsBtn').onclick = () => {
+      const el = document.getElementById('stage');
+      if (document.fullscreenElement) document.exitFullscreen();
+      else el.requestFullscreen?.();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') go(idx + 1);
+      if (e.key === 'ArrowLeft') go(idx - 1);
+    });
+    let tx = 0;
+    const st = document.getElementById('stage');
+    st.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, {passive:true});
+    st.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - tx;
+      if (dx < -45) go(idx + 1);
+      if (dx > 45) go(idx - 1);
+    }, {passive:true});
+    render();
+  </script>
+</body>
+</html>
