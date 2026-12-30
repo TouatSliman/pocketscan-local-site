@@ -1,8 +1,8 @@
 {
   "latestVersion": "1.0.0",
   "latestBuild": 1,
-  "downloadUrl": "https://touatsliman.github.io/pocketscan-local-site/#download",
-  "releaseNotes": "Initial release with offline PDF scanning, OCR search, custom folders, ZIP/CSV export, and Ed25519 license keys.",
+  "downloadUrl": "https://github.com/TouatSliman/pocketscan-local-site/releases/download/v1.0.0/PocketScanLocal-v1.0.0.apk",
+  "releaseNotes": "Algeria launch release: offline PDF scanning, OCR search, custom folders, ZIP/CSV export, Ed25519 keys, and direct WhatsApp/BaridiMob activation.",
   "forceUpdate": false,
-  "publishedAt": "2026-12-29"
+  "publishedAt": "2026-12-30"
 }

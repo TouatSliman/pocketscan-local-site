@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0b1113" />
-  <title>PocketScan Local</title>
+  <title>PocketScan Local — Offline Android Utility (Pay Once)</title>
+  <meta name="description" content="Offline Android PDF scanner with zero watermark, zero login, zero camera permission, and on-device OCR search. Pay once lifetime." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PocketScan Local — Offline Android Utility (Pay Once)" />
+  <meta property="og:description" content="Offline Android PDF scanner with zero watermark, zero login, zero camera permission, and on-device OCR search. Pay once lifetime." />
+  <meta property="og:url" content="https://touatsliman.github.io/pocketscan-local-site/" />
+  <meta property="og:image" content="https://touatsliman.github.io/pocketscan-local-site/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PocketScan Local — Offline Android Utility (Pay Once)" />
+  <meta name="twitter:description" content="Offline Android PDF scanner with zero watermark, zero login, zero camera permission, and on-device OCR search. Pay once lifetime." />
   <style>
     :root {
       --bg: #0b1113;
@@ -28,15 +37,15 @@
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 850; font-size: 1.05rem; }
     .brand img { width: 40px; height: 40px; border-radius: 10px; }
     .hright { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .langs {
+    .langs, .markets {
       display: inline-flex; background: var(--surface); border: 1px solid var(--border);
       border-radius: 999px; padding: 3px; gap: 2px;
     }
-    .langs button {
+    .langs button, .markets button {
       border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700;
       padding: 5px 10px; border-radius: 999px; cursor: pointer; font-family: inherit;
     }
-    .langs button.active { background: var(--accent); color: #051618; }
+    .langs button.active, .markets button.active { background: var(--accent); color: #051618; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 700;
@@ -45,14 +54,18 @@
     }
     .btn:hover { border-color: var(--accent); }
     .btn.primary { background: var(--accent); color: #051618; border-color: transparent; font-weight: 800; }
+    .btn.wa { background: #25d366; color: #052e16; border-color: transparent; font-weight: 800; }
+    .btn.dzd { background: #f59e0b; color: #451a03; border-color: transparent; font-weight: 800; }
     .btn.android { background: #3ddc84; color: #052e16; border-color: transparent; font-weight: 850; box-shadow: 0 8px 22px rgba(61,220,132,.25); }
     .btn.android:hover { background: #5be698; }
     .btn.android svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
-    .apk-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
-    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .hidden { display: none !important; }
+    .apk-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+    .sha-line { font-size: 11px; color: var(--muted); margin-top: 6px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .9; }
+    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-    /* Live Deck Stage (RIGHT ON TOP!) */
+    /* Live Deck Stage (RIGHT ON TOP) */
     .deck-top { margin-top: 16px; }
     .stage {
       width: 100%; aspect-ratio: 16 / 9; min-height: 360px;
@@ -77,19 +90,20 @@
     table.cmp th:nth-child(2), table.cmp th:nth-child(3), table.cmp td:nth-child(2), table.cmp td:nth-child(3) { text-align: center; }
     table.cmp td { background: rgba(0,0,0,.22); padding: 9px 12px; font-size: clamp(.84rem, 1.35vw, .96rem); }
     table.cmp td:nth-child(3) { color: var(--accent); font-weight: 800; }
-    .plans-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 12px 0; }
+    .plans-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
     .plan-mini {
-      background: rgba(0,0,0,.24); border: 1px solid var(--border); border-radius: 13px; padding: 14px 10px; text-align: center;
+      background: rgba(0,0,0,.24); border: 1px solid var(--border); border-radius: 13px; padding: 14px 12px; text-align: center;
     }
     .plan-mini.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .plan-mini .pn { font-size: 11.5px; font-weight: 800; color: var(--accent); }
-    .plan-mini .pp { font-size: 1.2rem; font-weight: 900; margin: 4px 0 2px; direction: ltr; unicode-bidi: isolate; }
-    .plan-mini .pd { font-size: 11px; color: var(--muted); }
+    .plan-mini .pn { font-size: 12px; font-weight: 800; color: var(--accent); }
+    .plan-mini .pp { font-size: 1.45rem; font-weight: 900; margin: 4px 0 2px; direction: ltr; unicode-bidi: isolate; }
+    .plan-mini .pa { font-size: 11.5px; color: var(--text); opacity: .78; direction: ltr; unicode-bidi: isolate; }
+    .plan-mini .pd { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .cta-box {
       background: var(--accent-dark); border: 1px solid var(--accent);
       padding: 11px 14px; border-radius: 12px; text-align: center; font-weight: 700; font-size: .9rem;
     }
-    .stage-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); padding-top: 10px; }
+    .stage-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); padding-top: 10px; }
     .controls {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-top: 10px; flex-wrap: wrap;
@@ -101,21 +115,58 @@
     .hint { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
 
     /* Landing sections below live slides */
-    .hero-below { text-align: center; padding: 30px 8px 18px; }
+    .hero-below { text-align: center; padding: 28px 8px 18px; }
     .pill {
       display: inline-block; padding: 5px 12px; border-radius: 999px;
       border: 1px solid var(--accent); color: var(--accent); font-size: 11.5px; font-weight: 700; margin-bottom: 10px;
     }
     .hero-below h1 { font-size: clamp(1.55rem, 4vw, 2.3rem); margin: 0 0 10px; line-height: 1.2; }
     .hero-below p { max-width: 640px; margin: 0 auto 18px; color: var(--muted); }
-    .sec-title { font-size: 1.2rem; font-weight: 850; margin: 28px 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
+    .trust-row {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      margin: 14px auto 0; max-width: 720px;
+    }
+    .trust-chip {
+      font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .compare-box {
+      margin-top: 18px; padding: 13px 16px; border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--accent);
+      font-size: .92rem; color: var(--muted);
+    }
+    .compare-box strong { color: var(--accent); }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin: 28px 0 8px;
+    }
+    .sec-title { font-size: 1.22rem; font-weight: 850; margin: 0; }
+    .sec-sub { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 16px; }
-    .card h3 { margin: 0 0 6px; color: var(--accent); font-size: 1rem; }
+    .card h3 { margin: 0 0 6px; color: var(--accent); font-size: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .card p { margin: 0; color: var(--muted); font-size: .88rem; }
-    .price { font-size: 1.4rem; font-weight: 900; margin: 6px 0; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .pbadge {
+      font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent); color: #051618; text-transform: uppercase;
+    }
+    .price { font-size: 1.65rem; font-weight: 900; margin: 4px 0 2px; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .price-alt { font-size: .82rem; color: var(--text); opacity: .78; margin-bottom: 6px; direction: ltr; unicode-bidi: isolate; }
     .best-card { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    ol.how { padding-inline-start: 20px; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+    .pay-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .bundle-card {
+      margin-top: 22px; padding: 20px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(16,185,129,.14), var(--surface) 65%);
+      border: 1px solid rgba(16,185,129,.42);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .bundle-kicker { font-size: 11px; font-weight: 850; letter-spacing: .06em; color: #34d399; text-transform: uppercase; }
+    .bundle-card h3 { margin: 4px 0 6px; font-size: 1.2rem; color: var(--text); }
+    .bundle-card p { margin: 0; color: var(--muted); font-size: .9rem; max-width: 560px; }
+    .bundle-prices { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; flex-wrap: wrap; direction: ltr; unicode-bidi: isolate; }
+    .bundle-now { font-size: 1.35rem; font-weight: 900; color: #34d399; }
+    .bundle-was { font-size: .9rem; color: var(--muted); text-decoration: line-through; }
+    ol.how { padding-inline-start: 20px; color: var(--muted); font-size: .92rem; line-height: 1.7; margin: 8px 0 0; }
     ol.how strong { color: var(--text); }
     footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border); }
     footer a { color: var(--accent); text-decoration: none; margin: 0 6px; font-weight: 600; }
@@ -131,15 +182,16 @@
       <a class="brand" href="index.html"><img src="logo.png" alt="PocketScan Local" /><span>PocketScan Local</span></a>
       <div class="hright">
         <div class="langs" role="group" aria-label="Language">
-          <button data-lang="ar" class="active">العربية</button>
+          <button data-lang="en" class="active">EN</button>
           <button data-lang="fr">FR</button>
-          <button data-lang="en">EN</button>
+          <button data-lang="ar">العربية</button>
         </div>
-        <a class="btn android sm" href="https://drive.google.com/uc?export=download&id=1D6PTZXjP8BiziBwugMETacfV-HfYfsaN" target="_blank" rel="noopener noreferrer">
+        <a class="btn sm hidden" id="playTop" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a class="btn android sm" href="https://github.com/TouatSliman/pocketscan-local-site/releases/download/v1.0.0/PocketScanLocal-v1.0.0.apk" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-          <span id="apkTopTxt">APK</span>
+          <span id="apkTopTxt">Download APK</span>
         </a>
-        <a class="btn primary sm" id="orderTop" href="#">اطلب برو</a>
+        <a class="btn primary sm" id="orderTop" href="mailto:touat.mustapha001@gmail.com">Order Pro</a>
       </div>
     </header>
 
@@ -161,59 +213,276 @@
       <div class="hint" id="slideHint"></div>
     </section>
 
-    <section class="hero-below">
+    <section class="hero-below" id="download">
       <div class="pill" id="heroBadge"></div>
       <h1 id="heroTitle"></h1>
       <p id="heroLead"></p>
       <div class="hero-btns">
-        <a class="btn android" href="https://drive.google.com/uc?export=download&id=1D6PTZXjP8BiziBwugMETacfV-HfYfsaN" target="_blank" rel="noopener noreferrer">
+        <a class="btn hidden" id="playHero" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a class="btn android" href="https://github.com/TouatSliman/pocketscan-local-site/releases/download/v1.0.0/PocketScanLocal-v1.0.0.apk" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-          <span id="apkHeroTxt">APK</span>
+          <span id="apkHeroTxt">Download APK</span>
         </a>
-        <a class="btn primary" id="orderHero" href="#"></a>
+        <a class="btn primary" id="orderHero" href="mailto:touat.mustapha001@gmail.com">Order Pro</a>
       </div>
       <div class="apk-note" id="apkNote"></div>
+      <div class="sha-line" id="shaLine"></div>
+      <div class="trust-row" id="trustRow"></div>
     </section>
 
-    <h2 class="sec-title" id="featTitle"></h2>
+    <div class="compare-box" id="compareBox"></div>
+
+    <div class="sec-head"><h2 class="sec-title" id="featTitle"></h2></div>
     <section class="grid" id="featGrid"></section>
 
-    <h2 class="sec-title" id="plansTitle"></h2>
+    <div class="sec-head" id="plans">
+      <h2 class="sec-title" id="plansTitle"></h2>
+      <div class="markets" role="group" aria-label="Currency">
+        <button data-market="usd" id="mktUsd" class="active">Global (USD)</button>
+        <button data-market="dzd" id="mktDzd">Algeria (DZD)</button>
+      </div>
+    </div>
+    <p class="sec-sub" id="plansSub"></p>
     <section class="grid" id="plansGrid"></section>
+    <div class="pay-actions">
+      <a class="btn primary hidden" id="payGlobal" target="_blank" rel="noopener noreferrer"></a>
+      <a class="btn dzd hidden" id="payChargily" target="_blank" rel="noopener noreferrer"></a>
+      <a class="btn wa hidden" id="payWa" target="_blank" rel="noopener noreferrer"></a>
+      <a class="btn" id="payMail" href="mailto:touat.mustapha001@gmail.com"></a>
+    </div>
 
-    <div class="card" style="margin-top:16px">
+    <section class="bundle-card">
+      <div>
+        <div class="bundle-kicker" id="bundleKicker"></div>
+        <h3 id="bundleTitle"></h3>
+        <p id="bundleDesc"></p>
+        <div class="bundle-prices">
+          <span class="bundle-now" id="bundleNow">$24.99 USD</span>
+          <span class="bundle-was" id="bundleWas">$42.96</span>
+          <span style="font-size:.82rem;color:var(--muted)" id="bundleAlt">(3,500 DZD)</span>
+        </div>
+      </div>
+      <a class="btn primary" id="bundleCta" href="https://touatsliman.github.io/apps/#bundle">Get the 4-App Bundle</a>
+    </section>
+
+    <div class="card" style="margin-top:18px">
       <h3 id="howTitle"></h3>
       <ol class="how" id="howList"></ol>
     </div>
 
     <footer>
       <div style="margin-bottom:8px">
-        <a id="ftAllApps" href="https://touatsliman.github.io/apps/"></a> ·
-        <a id="ftPrivacy" href="privacy.html"></a> ·
+        <a id="ftAllApps" href="https://touatsliman.github.io/apps/">All Apps</a> ·
+        <a id="ftPrivacy" href="privacy.html">Privacy Policy</a> ·
         <a href="update.json">update.json</a>
       </div>
       <div id="ftNote"></div>
     </footer>
   </div>
   <script>
-  const DATA = {"name": "PocketScan Local", "email": "touat.mustapha001@gmail.com", "apkSize": "102 MB", "plans": [{"id": "monthly", "price": "300 DZD", "ar": "شهري", "fr": "Mensuel", "en": "Monthly", "dur_ar": "30 يوماً", "dur_fr": "30 jours", "dur_en": "30 days"}, {"id": "quarterly", "price": "750 DZD", "ar": "ربع سنوي", "fr": "Trimestriel", "en": "Quarterly", "dur_ar": "90 يوماً", "dur_fr": "90 jours", "dur_en": "90 days"}, {"id": "yearly", "price": "2,500 DZD", "ar": "سنوي", "fr": "Annuel", "en": "Yearly", "dur_ar": "365 يوماً", "dur_fr": "365 jours", "dur_en": "365 days"}, {"id": "lifetime", "price": "5,000 DZD", "ar": "مدى الحياة", "fr": "À vie", "en": "Lifetime", "dur_ar": "مرة واحدة فقط", "dur_fr": "Paiement unique", "dur_en": "Pay once, forever"}], "headline": {"ar": "امسح مستنداتك بوضوح، واحفظ كل ملف PDF على هاتفك", "fr": "Scannez proprement. Gardez chaque PDF sur votre téléphone.", "en": "Scan documents cleanly. Keep every PDF on your phone."}, "lead": {"ar": "ماسح مستندات وفواتير سريع دون تسجيل دخول ودون علامة مائية، مع بحث OCR محلي.", "fr": "Scanner rapide sans compte ni filigrane, avec recherche OCR 100% hors ligne.", "en": "Fast Android scanner for receipts, IDs & contracts. Zero login, zero watermarks, local OCR."}, "features": {"ar": [["مسح بلا علامة مائية", "PDF متعدد الصفحات مجاناً وبلا أي إعلانات أو حدود."], ["بحث OCR على الجهاز", "اعثر على أي كلمة داخل فواتيرك وعقودك خلال ثانية."], ["صفر إذن كاميرا", "لا يطلب إذن الكاميرا أو الموقع أو جهات الاتصال."], ["مجلدات وقفل بصمة", "نظّم مستنداتك واحمِها بالبصمة وتصدير ZIP."]], "fr": [["Scan sans filigrane", "PDF multi-pages illimité, zéro pub, zéro compte."], ["Recherche OCR locale", "Retrouvez un mot dans vos reçus en 1 seconde."], ["Zéro permission caméra", "Aucune demande de caméra, position ou contacts."], ["Dossiers & verrou bio", "Classez vos documents et protégez-les par empreinte."]], "en": [["Zero-Watermark Scans", "Unlimited clean multi-page PDFs with zero ads."], ["On-Device OCR Search", "Find text inside receipts locally in under 1 second."], ["No Camera Permission", "Zero camera, location, contacts or SMS permissions."], ["Folders & Biometric Lock", "Custom tags, batch ZIP export & fingerprint vault lock."]]}, "slides": {"ar": [{"k": "تطبيق أندرويد • v1.0.0", "t": "PocketScan Local", "s": "امسح مستنداتك بسرعة، بلا تسجيل دخول ولا علامة مائية — 100% على هاتفك.", "b": ["مناسب للطلاب والمستقلين والمحاسبين ومحبي الخصوصية", "لا إعلانات • لا رفع للسحابة • لا يطلب إذن الكاميرا", "مفتاح ترخيص شخصي Ed25519 (دفع عبر البريد / RIP)"]}, {"k": "المشكلة", "t": "لماذا تتعبك تطبيقات المسح القديمة؟", "b": ["علامات مائية إجبارية وإعلانات مزعجة على أبسط مسح", "إيقاف Microsoft Lens في فيفري–مارس 2026", "اشتراكات أسبوعية باهظة وحسابات إجبارية", "رفع الهويات والعقود إلى خوادم سحابية مجهولة"]}, {"k": "الحل", "t": "امسح بنظافة. أبقِ كل شيء محلياً.", "b": ["مسح ذكي مباشر عبر Google ML Kit مع قص تلقائي", "تنظيف الظلال وتحسين وضوح النصوص والفواتير", "تصدير PDF متعدد الصفحات بلا أي علامة مائية للأبد", "يعمل دون إنترنت بعد التهيئة الأولى لمرة واحدة"]}, {"k": "مزايا مبنية ومختبرة", "t": "كل ما تحتاجه في خزنة واحدة سريعة", "b": ["تسمية ذكية تلقائية وإعادة تسمية فورية", "مجلدات مخصصة (فواتير، هويات، عقود، ملاحظات)", "استخراج النصوص OCR وبحث فوري داخل كل المسوحات", "تصدير جماعي ZIP ومشاركة سريعة وقفل بالبصمة"]}, {"k": "الخصوصية والأمان", "t": "صفر إذن كاميرا. صفر سحابة.", "b": ["بلا أذونات CAMERA أو الموقع أو جهات الاتصال أو SMS", "تعطيل النسخ الاحتياطي التلقائي (allowBackup=false)", "حماية التخزين المحلي من هجمات المسارات", "تفعيل مفتاح الترخيص دون إنترنت عبر Ed25519"]}, {"k": "مجاني مقابل برو", "t": "مجاني صادق. وترقية برو قوية.", "tbl": [["الميزة", "مجاني", "برو"], ["مسح بلا علامة مائية", "✓", "✓"], ["تصدير PDF ومشاركة", "✓", "✓"], ["المجلدات", "3 مجلدات", "غير محدود"], ["بحث OCR على الجهاز", "—", "✓"], ["تصدير ZIP وقفل بالبصمة", "—", "✓"]]}, {"k": "ابدأ الآن", "t": "أسعار واضحة وبلا اشتراك تلقائي", "pricing": true, "cta": "افتح PocketScan Local ← اضغط برو ← إرسال بريد للطلب (يُرفق رمز جهازك تلقائياً)."}], "fr": [{"k": "ANDROID • v1.0.0", "t": "PocketScan Local", "s": "Numérisez sans compte ni filigrane — 100% sur votre téléphone.", "b": ["Pensé pour étudiants, freelances, comptables et vie privée", "Zéro pub • Zéro cloud • Zéro permission caméra", "Clé hors ligne Ed25519 (paiement e-mail / RIP)"]}, {"k": "LE PROBLÈME", "t": "Pourquoi les anciens scanners déçoivent", "b": ["Filigranes forcés et pubs intrusives sur vos PDF", "Retrait de Microsoft Lens en février–mars 2026", "Abonnements hebdomadaires coûteux et comptes forcés", "Pièces d'identité et contrats envoyés vers des clouds inconnus"]}, {"k": "LA SOLUTION", "t": "Scannez net. Gardez tout en local.", "b": ["Scanner natif Google ML Kit avec recadrage automatique", "Nettoyage des ombres et contraste net", "PDF multi-pages SANS filigrane pour toujours", "Fonctionne hors ligne après l'init unique Play Services"]}, {"k": "FONCTIONNALITÉS", "t": "Tout dans un coffre rapide", "b": ["Nommage automatique malin & renommage instantané", "Dossiers (Reçus, IDs, Contrats, Notes)", "OCR local & recherche plein texte en < 1 seconde", "Export ZIP groupé, partage & verrou biométrique"]}, {"k": "CONFIDENTIALITÉ", "t": "Zéro caméra. Zéro cloud.", "b": ["Aucune permission CAMERA, position, contacts ou SMS", "Sauvegarde cloud désactivée (allowBackup=false)", "Stockage privé protégé contre path-traversal", "Vérification de licence hors ligne Ed25519"]}, {"k": "GRATUIT VS PRO", "t": "Coeur gratuit honnête. Pro puissant.", "tbl": [["Fonction", "Gratuit", "Pro"], ["Scans sans filigrane", "✓", "✓"], ["Export PDF & partage", "✓", "✓"], ["Dossiers", "3", "Illimité"], ["Recherche OCR locale", "—", "✓"], ["Export ZIP & verrou bio", "—", "✓"]]}, {"k": "COMMENCER", "t": "Formules Pro simples et claires", "pricing": true, "cta": "Ouvrez PocketScan Local → Pro → Commander par e-mail (code appareil inclus)."}], "en": [{"k": "ANDROID UTILITY • v1.0.0", "t": "PocketScan Local", "s": "Fast, zero-login, zero-watermark PDF scanning — 100% on your phone.", "b": ["Built for students, freelancers, accountants & privacy", "No ads • No cloud uploads • No CAMERA permission", "Personal offline Ed25519 license key (email / RIP)"]}, {"k": "THE PROBLEM", "t": "Why Old Scanner Apps Frustrate Users", "b": ["Forced watermarks & aggressive ads on basic scans", "Microsoft Lens retired from Google Play in Feb–Mar 2026", "Weekly subscription traps ($4.99–$6.99/wk) & forced logins", "Private IDs & contracts uploaded to unknown clouds"]}, {"k": "THE SOLUTION", "t": "Scan Cleanly. Keep Everything Local.", "b": ["1-Tap native scanning via Google ML Kit Document Scanner", "Auto edge detection, perspective crop & shadow cleanup", "Multi-page PDF & JPEG export with ZERO watermarks", "Works in Airplane Mode after one-time module setup"]}, {"k": "BUILT & VERIFIED", "t": "Everything You Need in One Fast Vault", "b": ["Smart auto-naming (YYYY-MM-DD_Tag) & instant rename", "Local folders & tags (Receipts, IDs, Contracts, Notes)", "On-device OCR text extraction & instant full-text search", "Batch ZIP export, quick share & biometric vault lock"]}, {"k": "PRIVACY & SECURITY", "t": "Zero Camera Permission. Zero Cloud.", "b": ["No CAMERA, location, contacts, SMS or storage permissions", "Android Auto Backup disabled (allowBackup=false)", "App-private storage with path-traversal rejection", "Offline Ed25519 license verification"]}, {"k": "FREE VS. PRO", "t": "Honest Free Tier. High-Value Pro.", "tbl": [["Feature", "Free", "Pro"], ["Unlimited watermark-free scans", "✓", "✓"], ["Multi-page PDF export & share", "✓", "✓"], ["Default folders", "3", "Unlimited"], ["On-device OCR & search", "—", "✓"], ["Batch ZIP & biometric lock", "—", "✓"]]}, {"k": "GET STARTED", "t": "Simple Transparent Pro Plans", "pricing": true, "cta": "Open PocketScan Local → tap Pro → Send Email to Order (Device Code attached)."}]}, "ui": {"ar": {"orderBtn": "اطلب مفتاح برو عبر البريد", "apkBtn": "تحميل APK أندرويد", "apkNote": "تنزيل مباشر لهذا التطبيق فقط من Google Drive • {size}", "downloadPptx": "تحميل PPTX", "fullscreen": "ملء الشاشة", "openDeck": "فتح العرض كاملاً", "back": "← العودة", "prev": "السابق", "next": "التالي", "featuresTitle": "أبرز المزايا", "plansTitle": "الباقات والأسعار الشفافة", "howTitle": "كيف تحصل على النسخة الكاملة (دون اشتراك تلقائي)؟", "howSteps": "<li>افتح التطبيق ← اضغط على <strong>برو</strong> ← اختر الباقة ← اضغط <strong>إرسال بريد للطلب</strong> (يُضاف رمز جهازك تلقائياً).</li><li>نرد عليك بمعلومات الدفع (RIP / بريدي موب).</li><li>بعد التأكيد نرسل لك مفتاح <strong>Ed25519</strong> خاصاً بجهازك — تفعيل فوري دون إنترنت!</li>", "privacy": "سياسة الخصوصية", "updates": "update.json", "fees": "fees_v1.json", "allApps": "كل التطبيقات", "slideHint": "اسحب أو استخدم الأسهم للتنقل بين الشرائح", "offlineBadge": "100% دون إنترنت • بلا إعلانات • بلا حساب", "bestTag": "الأفضل", "emailSub": "طلب ترخيص برو — ", "emailBody": "سلام، أرغب في تفعيل ترخيص برو لتطبيق {name}.\nالباقة: شهري / ربع سنوي / سنوي / مدى الحياة\nرمز الجهاز: (الصقه من التطبيق)\nيرجى إرسال معلومات الدفع RIP / بريدي موب.", "footerNote": "توزيع مباشر وآمن • لا إعلانات • لا خوادم سحابية"}, "fr": {"orderBtn": "Commander une clé Pro", "apkBtn": "Télécharger APK Android", "apkNote": "Téléchargement direct de cette appli uniquement via Google Drive • {size}", "downloadPptx": "Télécharger PPTX", "fullscreen": "Plein écran", "openDeck": "Ouvrir en grand", "back": "← Retour", "prev": "Précédent", "next": "Suivant", "featuresTitle": "Fonctionnalités clés", "plansTitle": "Tarifs simples et transparents", "howTitle": "Comment activer la version Pro ?", "howSteps": "<li>Ouvrez l'appli → <strong>Pro</strong> → choisissez votre formule → <strong>Commander par e-mail</strong> (votre code appareil est inclus).</li><li>Nous répondons avec les coordonnées RIP / BaridiMob.</li><li>Dès confirmation, vous recevez votre clé <strong>Ed25519</strong> unique — activation 100% hors ligne !</li>", "privacy": "Confidentialité", "updates": "update.json", "fees": "fees_v1.json", "allApps": "Toutes les applis", "slideHint": "Glissez ou utilisez les flèches pour parcourir", "offlineBadge": "100% Hors ligne • Zéro pub • Sans compte", "bestTag": "TOP", "emailSub": "Demande de licence Pro — ", "emailBody": "Bonjour,\nJe souhaite activer la licence Pro pour {name}.\nFormule : Mensuel / Trimestriel / Annuel / À vie\nCode appareil : (collez depuis l'appli)\nMerci d'envoyer vos coordonnées RIP / BaridiMob.", "footerNote": "Distribution directe • Zéro pub • Zéro cloud"}, "en": {"orderBtn": "Order Pro Key by Email", "apkBtn": "Download Android APK", "apkNote": "Direct single-file download from Google Drive • {size}", "downloadPptx": "Download PPTX", "fullscreen": "Fullscreen", "openDeck": "Open Full Deck", "back": "← Back", "prev": "Prev", "next": "Next", "featuresTitle": "Key Features", "plansTitle": "Simple Transparent Plans", "howTitle": "How to Activate Pro (No Auto-Renew Traps)", "howSteps": "<li>Open the app → tap <strong>Pro</strong> → pick a plan → tap <strong>Send Email to Order</strong> (your Device Code is included automatically).</li><li>We reply with RIP / BaridiMob payment details.</li><li>Once verified, you receive your unique <strong>Ed25519</strong> offline license key!</li>", "privacy": "Privacy Policy", "updates": "update.json", "fees": "fees_v1.json", "allApps": "All Apps", "slideHint": "Swipe or use arrow keys to browse slides", "offlineBadge": "100% Offline • Zero Ads • No Account", "bestTag": "BEST", "emailSub": "Pro License Request — ", "emailBody": "Hello,\nI would like to order a Pro license for {name}.\nPlan: Monthly / Quarterly / Yearly / Lifetime\nDevice Code: (paste from app)\nPlease reply with RIP / BaridiMob payment details.", "footerNote": "Direct offline APK • Zero ads • Zero cloud"}}};
-  let LANG = localStorage.getItem('siteLang_pocketscan_local') || 'ar';
-  if (!DATA.ui[LANG]) LANG = 'ar';
+  // === EASY CONFIG: update payment/contact links & verified APK SHA-256 anytime ===
+  const CONTACT_CONFIG = {
+    email: "touat.mustapha001@gmail.com",
+    // Algeria-first launch mode: true = DZD prices & WhatsApp/BaridiMob focus; flip to false when Google Play / USD is live.
+    localOnlyMode: true,
+    // International digits only, NO '+' (e.g. "213793047832"). Empty "" hides WhatsApp and uses Email fallback.
+    whatsappNumber: "213793047832",
+    // Chargily Pay V2 automated checkout URL (Edahabia / CIB). Empty "" hides instant DZD button.
+    chargilyCheckoutUrl: "",
+    // Global MoR checkout URL (Polar.sh / Creem / Gumroad). Empty "" hides instant USD button.
+    globalCheckoutUrl: "",
+    // Google Play Store URL when live. Empty "" shows direct APK only.
+    googlePlayUrl: "",
+    // Verified release APK SHA-256 hex checksum. Leave "" until computed from the release APK.
+    apkSha256: "90855b7659e22b4a51d4d8905c4640af5455044ef97e56abfce9b2ec05e7a919",
+  };
+
+  const DATA = {"slug": "pocketscan_local", "name": "PocketScan Local", "apkUrl": "https://github.com/TouatSliman/pocketscan-local-site/releases/download/v1.0.0/PocketScanLocal-v1.0.0.apk", "apkSize": "102 MB", "plansUsd": [{"id": "lifetime", "price": "$7.99", "alt_price": "1,000 DZD", "badge": "best", "ar": "مدى الحياة (عالمي)", "fr": "À vie (Global)", "en": "Lifetime Pro", "dur_ar": "دفعة واحدة للأبد • بلا اشتراك", "dur_fr": "Paiement unique • Sans abonnement", "dur_en": "One-time payment • Forever"}], "plansDzd": [{"id": "lifetime", "price": "1,000 DZD", "alt_price": "$7.99 USD", "badge": "best", "ar": "مدى الحياة", "fr": "À vie", "en": "Lifetime Pro", "dur_ar": "دفعة واحدة فقط • تفعيل دائم", "dur_fr": "Paiement unique • À vie", "dur_en": "Pay once, forever"}, {"id": "yearly", "price": "300 DZD / yr", "alt_price": "Algeria only", "badge": "", "ar": "سنوي (الجزائر)", "fr": "Annuel (Algérie)", "en": "Annual (Algeria)", "dur_ar": "365 يوماً • خيار اقتصادي", "dur_fr": "365 jours • Option économique", "dur_en": "365 days • Low upfront option"}], "comparison": {"ar": "بديل نظيف عن CamScanner (~$50/سنة مع علامة مائية) و Microsoft Lens المُتوقف في 2026 — هنا دفعة واحدة بلا حساب وبلا سحابة.", "fr": "Alternative propre à CamScanner (~50$/an avec filigrane) et Microsoft Lens arrêté en 2026 — paiement unique sans compte.", "en": "Clean alternative to CamScanner (~$50/yr + watermarks) and retired Microsoft Lens (2026) — pay once, zero account, zero cloud."}, "headline": {"ar": "امسح مستنداتك بوضوح، واحفظ كل ملف PDF على هاتفك", "fr": "Scannez proprement. Gardez chaque PDF sur votre téléphone.", "en": "Scan documents cleanly. Keep every PDF on your phone."}, "lead": {"ar": "ماسح مستندات وفواتير سريع دون تسجيل دخول ودون علامة مائية، مع بحث OCR محلي.", "fr": "Scanner rapide sans compte ni filigrane, avec recherche OCR 100% hors ligne.", "en": "Fast Android scanner for receipts, IDs & contracts. Zero login, zero watermarks, local OCR."}, "features": {"ar": [["مسح بلا علامة مائية", "PDF متعدد الصفحات مجاناً وبلا أي إعلانات أو حدود."], ["بحث OCR على الجهاز", "اعثر على أي كلمة داخل فواتيرك وعقودك خلال ثانية."], ["صفر إذن كاميرا", "لا يطلب إذن الكاميرا أو الموقع أو جهات الاتصال."], ["مجلدات وقفل بصمة", "نظّم مستنداتك واحمِها بالبصمة وتصدير ZIP."]], "fr": [["Scan sans filigrane", "PDF multi-pages illimité, zéro pub, zéro compte."], ["Recherche OCR locale", "Retrouvez un mot dans vos reçus en 1 seconde."], ["Zéro permission caméra", "Aucune demande de caméra, position ou contacts."], ["Dossiers & verrou bio", "Classez vos documents et protégez-les par empreinte."]], "en": [["Zero-Watermark Scans", "Unlimited clean multi-page PDFs with zero ads."], ["On-Device OCR Search", "Find text inside receipts locally in under 1 second."], ["No Camera Permission", "Zero camera, location, contacts or SMS permissions."], ["Folders & Biometric Lock", "Custom tags, batch ZIP export & fingerprint vault lock."]]}, "slides": {"ar": [{"k": "تطبيق أندرويد • v1.0.0", "t": "PocketScan Local", "s": "امسح مستنداتك بسرعة، بلا تسجيل دخول ولا علامة مائية — 100% على هاتفك.", "b": ["مناسب للطلاب والمستقلين والمحاسبين ومحبي الخصوصية", "لا إعلانات • لا رفع للسحابة • لا يطلب إذن الكاميرا", "مفتاح ترخيص شخصي Ed25519 (دفعة واحدة مدى الحياة)"]}, {"k": "المشكلة", "t": "لماذا تتعبك تطبيقات المسح القديمة؟", "b": ["علامات مائية إجبارية وإعلانات مزعجة على أبسط مسح", "إيقاف Microsoft Lens في فيفري–مارس 2026", "اشتراكات سنوية باهظة (~50$/سنة) وحسابات إجبارية", "رفع الهويات والعقود إلى خوادم سحابية مجهولة"]}, {"k": "الحل", "t": "امسح بنظافة. أبقِ كل شيء محلياً.", "b": ["مسح ذكي مباشر عبر Google ML Kit مع قص تلقائي", "تنظيف الظلال وتحسين وضوح النصوص والفواتير", "تصدير PDF متعدد الصفحات بلا أي علامة مائية للأبد", "يعمل دون إنترنت بعد التهيئة الأولى لمرة واحدة"]}, {"k": "مزايا مبنية ومختبرة", "t": "كل ما تحتاجه في خزنة واحدة سريعة", "b": ["تسمية ذكية تلقائية وإعادة تسمية فورية", "مجلدات مخصصة (فواتير، هويات، عقود، ملاحظات)", "استخراج النصوص OCR وبحث فوري داخل كل المسوحات", "تصدير جماعي ZIP ومشاركة سريعة وقفل بالبصمة"]}, {"k": "الخصوصية والأمان", "t": "صفر إذن كاميرا. صفر سحابة.", "b": ["بلا أذونات CAMERA أو الموقع أو جهات الاتصال أو SMS", "تعطيل النسخ الاحتياطي التلقائي (allowBackup=false)", "حماية التخزين المحلي من هجمات المسارات", "تفعيل مفتاح الترخيص دون إنترنت عبر Ed25519"]}, {"k": "مجاني مقابل برو", "t": "مجاني صادق. وترقية برو مدى الحياة.", "tbl": [["الميزة", "مجاني", "برو"], ["مسح بلا علامة مائية", "✓", "✓"], ["تصدير PDF ومشاركة", "✓", "✓"], ["المجلدات", "3 مجلدات", "غير محدود"], ["بحث OCR على الجهاز", "—", "✓"], ["تصدير ZIP وقفل بالبصمة", "—", "✓"]]}, {"k": "ابدأ الآن", "t": "ادفع مرة واحدة وامتلك برو للأبد", "pricing": true, "cta": "افتح PocketScan Local ← برو ← انسخ رمز الجهاز واطلب عبر واتساب أو البريد."}], "fr": [{"k": "ANDROID • v1.0.0", "t": "PocketScan Local", "s": "Numérisez sans compte ni filigrane — 100% sur votre téléphone.", "b": ["Pensé pour étudiants, freelances, comptables et vie privée", "Zéro pub • Zéro cloud • Zéro permission caméra", "Clé hors ligne Ed25519 (paiement unique à vie)"]}, {"k": "LE PROBLÈME", "t": "Pourquoi les anciens scanners déçoivent", "b": ["Filigranes forcés et pubs intrusives sur vos PDF", "Retrait de Microsoft Lens en février–mars 2026", "Abonnements coûteux (~50$/an) et comptes forcés", "Pièces d'identité et contrats envoyés vers des clouds inconnus"]}, {"k": "LA SOLUTION", "t": "Scannez net. Gardez tout en local.", "b": ["Scanner natif Google ML Kit avec recadrage automatique", "Nettoyage des ombres et contraste net", "PDF multi-pages SANS filigrane pour toujours", "Fonctionne hors ligne après l'init unique Play Services"]}, {"k": "FONCTIONNALITÉS", "t": "Tout dans un coffre rapide", "b": ["Nommage automatique malin & renommage instantané", "Dossiers (Reçus, IDs, Contrats, Notes)", "OCR local & recherche plein texte en < 1 seconde", "Export ZIP groupé, partage & verrou biométrique"]}, {"k": "CONFIDENTIALITÉ", "t": "Zéro caméra. Zéro cloud.", "b": ["Aucune permission CAMERA, position, contacts ou SMS", "Sauvegarde cloud désactivée (allowBackup=false)", "Stockage privé protégé contre path-traversal", "Vérification de licence hors ligne Ed25519"]}, {"k": "GRATUIT VS PRO", "t": "Cœur gratuit honnête. Pro à vie.", "tbl": [["Fonction", "Gratuit", "Pro"], ["Scans sans filigrane", "✓", "✓"], ["Export PDF & partage", "✓", "✓"], ["Dossiers", "3", "Illimité"], ["Recherche OCR locale", "—", "✓"], ["Export ZIP & verrou bio", "—", "✓"]]}, {"k": "COMMENCER", "t": "Paiement unique — sans abonnement", "pricing": true, "cta": "Ouvrez PocketScan Local → Pro → copiez le code appareil et commandez."}], "en": [{"k": "ANDROID UTILITY • v1.0.0", "t": "PocketScan Local", "s": "Fast, zero-login, zero-watermark PDF scanning — 100% on your phone.", "b": ["Built for students, freelancers, accountants & privacy", "No ads • No cloud uploads • No CAMERA permission", "Personal offline Ed25519 license key (one-time lifetime)"]}, {"k": "THE PROBLEM", "t": "Why Old Scanner Apps Frustrate Users", "b": ["Forced watermarks & aggressive ads on basic scans", "Microsoft Lens retired from Google Play in Feb–Mar 2026", "Expensive subscriptions (~$50/yr) & forced logins", "Private IDs & contracts uploaded to unknown clouds"]}, {"k": "THE SOLUTION", "t": "Scan Cleanly. Keep Everything Local.", "b": ["1-Tap native scanning via Google ML Kit Document Scanner", "Auto edge detection, perspective crop & shadow cleanup", "Multi-page PDF & JPEG export with ZERO watermarks", "Works in Airplane Mode after one-time module setup"]}, {"k": "BUILT & VERIFIED", "t": "Everything You Need in One Fast Vault", "b": ["Smart auto-naming (YYYY-MM-DD_Tag) & instant rename", "Local folders & tags (Receipts, IDs, Contracts, Notes)", "On-device OCR text extraction & instant full-text search", "Batch ZIP export, quick share & biometric vault lock"]}, {"k": "PRIVACY & SECURITY", "t": "Zero Camera Permission. Zero Cloud.", "b": ["No CAMERA, location, contacts, SMS or storage permissions", "Android Auto Backup disabled (allowBackup=false)", "App-private storage with path-traversal rejection", "Offline Ed25519 license verification"]}, {"k": "FREE VS. PRO", "t": "Honest Free Tier. One-Time Lifetime Pro.", "tbl": [["Feature", "Free", "Pro"], ["Unlimited watermark-free scans", "✓", "✓"], ["Multi-page PDF export & share", "✓", "✓"], ["Default folders", "3", "Unlimited"], ["On-device OCR & search", "—", "✓"], ["Batch ZIP & biometric lock", "—", "✓"]]}, {"k": "GET STARTED", "t": "Pay Once. Own Pro Forever.", "pricing": true, "cta": "Open PocketScan Local → Pro → copy your Device Code and order your PS1. key."}]}, "bundleUrl": "https://touatsliman.github.io/apps/#bundle", "hubUrl": "https://touatsliman.github.io/apps/", "ui": {"ar": {"orderBtn": "اطلب مفتاح برو عبر البريد", "waBtn": "اطلب عبر واتساب", "chargilyBtn": "الدفع بالذهبية / CIB", "globalBtn": "شراء مفتاح فوري (USD / بطاقة)", "playBtn": "متجر Google Play", "apkBtn": "تحميل APK أندرويد", "apkNote": "تنزيل مباشر لهذا التطبيق فقط • {size}", "shaLabel": "التحقق من البصمة SHA-256", "shaPending": "تُضاف بصمة SHA-256 الرسمية مع كل إصدار موثّق.", "downloadPptx": "تحميل PPTX", "fullscreen": "ملء الشاشة", "openDeck": "فتح العرض كاملاً", "back": "← العودة", "prev": "السابق", "next": "التالي", "featuresTitle": "أبرز المزايا", "plansTitle": "أسعار واضحة — ادفع مرة واحدة، امتلك للأبد", "plansSub": "لا توجد اشتراكات شهرية أو تجديدات تلقائية مخفية. التفعيل محلي 100% بمفتاح Ed25519.", "marketUsd": "عالمي (USD)", "marketDzd": "الجزائر (DZD)", "compareLabel": "مقارنة سريعة:", "altRef": "أو", "trustTitle": "لماذا تثق في تطبيقات Touat Sliman؟", "trustItems": "دون إعلانات|دون حساب|يعمل دون إنترنت|تفعيل Ed25519 آمن|بلا اشتراك تلقائي", "bundleKicker": "عرض الباقة الكاملة • وفّر ~42%", "bundleTitle": "باقة التطبيقات الـ 4 مدى الحياة", "bundleDesc": "احصل على PocketScan Local و TradeSlip و DocVault Reader و FlipCalc Local معاً بمفاتيح مدى الحياة — بدون اشتراكات.", "bundleCta": "عرض باقة الـ 4 تطبيقات", "bundlePriceUsd": "$24.99 USD", "bundleWasUsd": "$42.96", "bundlePriceDzd": "3,500 DZD", "bundleWasDzd": "5,900 DZD", "howTitle": "كيف تحصل على النسخة الكاملة (دون اشتراك تلقائي)؟", "howSteps": "<li>افتح التطبيق ← اضغط على <strong>برو</strong> ← انسخ <strong>رمز الجهاز</strong>.</li><li>اطلب عبر <strong>واتساب</strong> أو <strong>البريد</strong> (أو عبر الدفع التلقائي فور تفعيله بالذهبية / CIB أو بطاقة دولية).</li><li>بعد التأكيد تصلك شيفرة <strong>Ed25519</strong> شخصية — تفعيل فوري 100% دون إنترنت!</li>", "privacy": "سياسة الخصوصية", "allApps": "كل التطبيقات", "slideHint": "اسحب أو استخدم الأسهم للتنقل بين الشرائح", "offlineBadge": "100% دون إنترنت • بلا إعلانات • بلا حساب", "bestTag": "الأفضل قيمة", "studentTag": "طلاب الجزائر", "emailSub": "طلب ترخيص برو — ", "emailBody": "سلام، أرغب في تفعيل ترخيص برو لتطبيق {name}.\nالباقة: {plan}\nرمز الجهاز: (الصقه من التطبيق)\nيرجى إرسال معلومات الدفع (RIP / بريدي موب / الذهبية).", "waBody": "سلام، أرغب في تفعيل ترخيص برو لتطبيق {name} — الباقة: {plan}. رمز الجهاز: (الصقه من التطبيق)", "footerNote": "توزيع مباشر وآمن • لا إعلانات • لا خوادم سحابية • لا متتبعات خارجية", "noWaHint": "عند إعداد رقم واتساب في الإعدادات سيظهر زر واتساب تلقائياً.", "srcTag": "المصدر"}, "fr": {"orderBtn": "Commander par e-mail", "waBtn": "Commander sur WhatsApp", "chargilyBtn": "Payer par Edahabia / CIB", "globalBtn": "Acheter clé instantanée (USD / Carte)", "playBtn": "Google Play", "apkBtn": "Télécharger APK Android", "apkNote": "Téléchargement direct de cette appli uniquement • {size}", "shaLabel": "Empreinte SHA-256", "shaPending": "La somme SHA-256 vérifiée est publiée avec chaque release officielle.", "downloadPptx": "Télécharger PPTX", "fullscreen": "Plein écran", "openDeck": "Ouvrir en grand", "back": "← Retour", "prev": "Précédent", "next": "Suivant", "featuresTitle": "Fonctionnalités clés", "plansTitle": "Tarif unique — Payez une fois, gardez-le à vie", "plansSub": "Aucun abonnement mensuel caché ni renouvellement automatique. Activation 100% hors ligne par clé Ed25519.", "marketUsd": "Global (USD)", "marketDzd": "Algérie (DZD)", "compareLabel": "Comparaison :", "altRef": "ou", "trustTitle": "Pourquoi faire confiance à Touat Sliman Apps ?", "trustItems": "Zéro pub|Sans compte|100% hors ligne|Clé signée Ed25519|Sans abonnement", "bundleKicker": "OFFRE PACK • ÉCONOMISEZ ~42%", "bundleTitle": "Pack 4 Applications à vie", "bundleDesc": "Obtenez PocketScan Local, TradeSlip, DocVault Reader & FlipCalc Local ensemble avec clés à vie — zéro abonnement.", "bundleCta": "Voir le Pack 4 Applis", "bundlePriceUsd": "$24.99 USD", "bundleWasUsd": "$42.96", "bundlePriceDzd": "3,500 DZD", "bundleWasDzd": "5,900 DZD", "howTitle": "Comment activer la version Pro (sans piège d'abonnement) ?", "howSteps": "<li>Ouvrez l'appli → <strong>Pro</strong> → copiez votre <strong>Code appareil</strong>.</li><li>Commandez via <strong>WhatsApp</strong> ou <strong>e-mail</strong> (ou paiement instantané Edahabia / CIB / carte dès activation).</li><li>Dès confirmation, vous recevez votre clé <strong>Ed25519</strong> unique — activation 100% hors ligne !</li>", "privacy": "Confidentialité", "allApps": "Toutes les applis", "slideHint": "Glissez ou utilisez les flèches pour parcourir", "offlineBadge": "100% Hors ligne • Zéro pub • Sans compte", "bestTag": "MEILLEUR CHOIX", "studentTag": "ÉTUDIANTS DZ", "emailSub": "Demande de licence Pro — ", "emailBody": "Bonjour,\nJe souhaite activer la licence Pro pour {name}.\nFormule : {plan}\nCode appareil : (collez depuis l'appli)\nMerci d'envoyer les modalités de paiement (RIP / BaridiMob / Edahabia).", "waBody": "Salam, je souhaite activer {name} Pro — Formule : {plan}. Code appareil : (collez depuis l'appli)", "footerNote": "Distribution directe • Zéro pub • Zéro cloud • Zéro tracker tiers", "noWaHint": "", "srcTag": "Source"}, "en": {"orderBtn": "Order Pro Key by Email", "waBtn": "Order on WhatsApp", "chargilyBtn": "Pay with Edahabia / CIB", "globalBtn": "Buy Instant Key (USD / Card)", "playBtn": "Google Play", "apkBtn": "Download Android APK", "apkNote": "Direct single-file download • {size}", "shaLabel": "APK SHA-256 Checksum", "shaPending": "Verified SHA-256 checksum is published with each official release.", "downloadPptx": "Download PPTX", "fullscreen": "Fullscreen", "openDeck": "Open Full Deck", "back": "← Back", "prev": "Prev", "next": "Next", "featuresTitle": "Key Features", "plansTitle": "Simple One-Time Pricing — No Subscriptions", "plansSub": "Pay once, own Pro forever. No monthly traps, no auto-renewals, 100% offline Ed25519 activation.", "marketUsd": "Global (USD)", "marketDzd": "Algeria (DZD)", "compareLabel": "Quick comparison:", "altRef": "or", "trustTitle": "Why Trust Touat Sliman Apps?", "trustItems": "Zero Ads|No Login|100% Offline|Ed25519 Signed Key|No Subscription Traps", "bundleKicker": "PORTFOLIO BUNDLE • SAVE ~42%", "bundleTitle": "4-App Power Bundle — Lifetime", "bundleDesc": "Get PocketScan Local, TradeSlip, DocVault Reader & FlipCalc Local together with lifetime offline keys — pay once forever.", "bundleCta": "Get the 4-App Bundle", "bundlePriceUsd": "$24.99 USD", "bundleWasUsd": "$42.96", "bundlePriceDzd": "3,500 DZD", "bundleWasDzd": "5,900 DZD", "howTitle": "How to Activate Pro (No Auto-Renew Traps)", "howSteps": "<li>Open the app → tap <strong>Pro</strong> → copy your <strong>Device Code</strong>.</li><li>Order via <strong>WhatsApp</strong> or <strong>Email</strong> (or instant checkout via Edahabia / CIB or international card once enabled).</li><li>Once confirmed, receive your unique <strong>Ed25519</strong> offline key — instant offline activation!</li>", "privacy": "Privacy Policy", "allApps": "All Apps", "slideHint": "Swipe or use arrow keys to browse slides", "offlineBadge": "100% Offline • Zero Ads • No Account", "bestTag": "BEST VALUE", "studentTag": "DZ STUDENTS", "emailSub": "Pro License Request — ", "emailBody": "Hello,\nI would like to order a Pro license for {name}.\nPlan: {plan}\nDevice Code: (paste from app)\nPlease send payment details.", "waBody": "Hello! I'd like to order {name} Pro — Plan: {plan}. Device Code: (paste from app)", "footerNote": "Direct offline APK • Zero ads • Zero cloud • Zero third-party trackers", "noWaHint": "", "srcTag": "Ref"}}};
+
+  function detectLang() {
+    const saved = localStorage.getItem('siteLang_' + DATA.slug);
+    if (saved && DATA.ui[saved]) return saved;
+    const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    if (nav.startsWith('fr')) return 'fr';
+    if (nav.startsWith('en') && !CONTACT_CONFIG.localOnlyMode) return 'en';
+    if (nav.startsWith('ar')) return 'ar';
+    return CONTACT_CONFIG.localOnlyMode ? 'ar' : 'en';
+  }
+
+  function detectMarket(lang) {
+    if (CONTACT_CONFIG.localOnlyMode) return 'dzd';
+    const saved = localStorage.getItem('siteMarket_' + DATA.slug);
+    if (saved === 'usd' || saved === 'dzd') return saved;
+    return lang === 'ar' ? 'dzd' : 'usd';
+  }
+
+  // First-party UTM preservation (no third-party trackers, zero outbound telemetry).
+  function readUtm() {
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    const sp = new URLSearchParams(window.location.search);
+    const found = {};
+    let any = false;
+    keys.forEach(k => {
+      const v = sp.get(k);
+      if (v) { found[k] = v.slice(0, 64); any = true; }
+    });
+    if (any) {
+      try { sessionStorage.setItem('ts_utm', JSON.stringify(found)); } catch (_) {}
+      return found;
+    }
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('ts_utm') || '{}');
+      return cached && typeof cached === 'object' ? cached : {};
+    } catch (_) { return {}; }
+  }
+  const UTM = readUtm();
+
+  function withUtm(url) {
+    if (!url || !Object.keys(UTM).length) return url;
+    try {
+      const u = new URL(url, window.location.href);
+      Object.entries(UTM).forEach(([k, v]) => { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      return u.toString();
+    } catch (_) { return url; }
+  }
+
+  function cleanWaDigits(raw) {
+    return String(raw || '').replace(/[^0-9]/g, '');
+  }
+
+  let LANG = detectLang();
+  let MARKET = detectMarket(LANG);
   let IDX = 0;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  function activePlans() {
+    return MARKET === 'dzd' ? DATA.plansDzd : DATA.plansUsd;
+  }
+
+  function primaryPlanLabel(lang) {
+    const p = activePlans()[0];
+    return `${p[lang]} (${p.price})`;
+  }
+
+  function utmSuffix(lang) {
+    if (!UTM.utm_source) return '';
+    return `\n${DATA.ui[lang].srcTag}: ${UTM.utm_source}${UTM.utm_campaign ? ' / ' + UTM.utm_campaign : ''}`;
+  }
+
   function mailHref(lang) {
     const u = DATA.ui[lang];
-    const sub = u.emailSub + DATA.name;
-    const body = u.emailBody.replace('{name}', DATA.name);
-    return `mailto:${DATA.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+    const sub = u.emailSub + DATA.name + ' (' + activePlans()[0].price + ')';
+    const body = u.emailBody.replace('{name}', DATA.name).replace('{plan}', primaryPlanLabel(lang)) + utmSuffix(lang);
+    return `mailto:${CONTACT_CONFIG.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function waHref(lang) {
+    const digits = cleanWaDigits(CONTACT_CONFIG.whatsappNumber);
+    if (!digits) return '';
+    const u = DATA.ui[lang];
+    const text = u.waBody.replace('{name}', DATA.name).replace('{plan}', primaryPlanLabel(lang)) + utmSuffix(lang);
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  }
+
+  function applySmartButton(el, url, label) {
+    if (!el) return;
+    if (url) {
+      el.href = url;
+      el.textContent = label;
+      el.classList.remove('hidden');
+    } else {
+      el.removeAttribute('href');
+      el.classList.add('hidden');
+    }
+  }
+
+  function updateOrderButtons() {
+    const u = DATA.ui[LANG];
+    const waUrl = waHref(LANG);
+    const mailUrl = mailHref(LANG);
+
+    // Header top CTA: WhatsApp if configured, otherwise Email fallback (never a dead wa.me/ link)
+    const orderTop = document.getElementById('orderTop');
+    if (orderTop) {
+      orderTop.href = waUrl || mailUrl;
+      orderTop.textContent = waUrl ? u.waBtn : u.orderBtn;
+      orderTop.target = waUrl ? '_blank' : '';
+      orderTop.rel = waUrl ? 'noopener noreferrer' : '';
+    }
+
+    // Hero primary CTA: prefer global checkout on USD if set, Chargily on DZD if set, else WhatsApp, else Email
+    const orderHero = document.getElementById('orderHero');
+    if (orderHero) {
+      orderHero.href = waUrl || mailUrl;
+      orderHero.textContent = waUrl ? u.waBtn : u.orderBtn;
+      orderHero.className = 'btn ' + (waUrl ? 'wa' : 'primary');
+      orderHero.target = waUrl ? '_blank' : '';
+      orderHero.rel = waUrl ? 'noopener noreferrer' : '';
+    }
+
+    // Dedicated smart payment action buttons in Plans section
+    applySmartButton(document.getElementById('payChargily'), withUtm(CONTACT_CONFIG.chargilyCheckoutUrl), u.chargilyBtn);
+    applySmartButton(document.getElementById('payGlobal'), CONTACT_CONFIG.localOnlyMode ? '' : withUtm(CONTACT_CONFIG.globalCheckoutUrl), u.globalBtn);
+    applySmartButton(document.getElementById('payWa'), waUrl, u.waBtn);
+    const payMail = document.getElementById('payMail');
+    if (payMail) {
+      payMail.href = mailUrl;
+      payMail.textContent = u.orderBtn;
+    }
+
+    // Google Play button alongside direct APK (only when configured)
+    applySmartButton(document.getElementById('playTop'), withUtm(CONTACT_CONFIG.googlePlayUrl), u.playBtn);
+    applySmartButton(document.getElementById('playHero'), withUtm(CONTACT_CONFIG.googlePlayUrl), u.playBtn);
+  }
+
+  function renderPlansSection() {
+    const u = DATA.ui[LANG];
+    const plans = activePlans();
+    document.querySelectorAll('.markets').forEach(el => el.classList.toggle('hidden', !!CONTACT_CONFIG.localOnlyMode));
+    document.querySelectorAll('.markets button').forEach(b => b.classList.toggle('active', b.dataset.market === MARKET));
+    const grid = document.getElementById('plansGrid');
+    if (grid) {
+      grid.innerHTML = plans.map(p => {
+        const badgeTxt = p.badge === 'best' ? u.bestTag : (p.badge === 'student' ? u.studentTag : '');
+        const badgeHtml = badgeTxt ? `<span class="pbadge">${esc(badgeTxt)}</span>` : '';
+        const altHtml = CONTACT_CONFIG.localOnlyMode ? '' : `<div class="price-alt">${esc(u.altRef)} ${esc(p.alt_price)}</div>`;
+        return `<div class="card ${p.badge === 'best' ? 'best-card' : ''}">
+          <h3><span>${esc(p[LANG])}</span>${badgeHtml}</h3>
+          <div class="price">${esc(p.price)}</div>
+          ${altHtml}
+          <p>${esc(p['dur_' + LANG])}</p>
+        </div>`;
+      }).join('');
+    }
+    const bNow = document.getElementById('bundleNow');
+    const bWas = document.getElementById('bundleWas');
+    const bAlt = document.getElementById('bundleAlt');
+    if (bNow && bWas) {
+      if (MARKET === 'dzd') {
+        bNow.textContent = u.bundlePriceDzd;
+        bWas.textContent = u.bundleWasDzd;
+        if (bAlt) {
+          bAlt.textContent = CONTACT_CONFIG.localOnlyMode ? '' : `(${u.bundlePriceUsd})`;
+          bAlt.classList.toggle('hidden', !!CONTACT_CONFIG.localOnlyMode);
+        }
+      } else {
+        bNow.textContent = u.bundlePriceUsd;
+        bWas.textContent = u.bundleWasUsd;
+        if (bAlt) {
+          bAlt.textContent = `(${u.bundlePriceDzd})`;
+          bAlt.classList.remove('hidden');
+        }
+      }
+    }
+    updateOrderButtons();
   }
 
   function renderSlide() {
     const u = DATA.ui[LANG];
     const slides = DATA.slides[LANG];
     const s = slides[IDX];
+    const plans = activePlans();
     let body = '';
     if (IDX === 0) {
       body = `<div>
@@ -228,7 +497,7 @@
         <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     } else if (s.pricing) {
       body = `<div><div class="kicker">${esc(s.k)}</div><div class="slide-title">${esc(s.t)}</div>
-        <div class="plans-mini">${DATA.plans.map(p => `<div class="plan-mini ${p.id==='lifetime'?'best':''}"><div class="pn">${esc(p[LANG])}</div><div class="pp">${esc(p.price)}</div><div class="pd">${esc(p['dur_'+LANG])}</div></div>`).join('')}</div>
+        <div class="plans-mini">${plans.map(p => `<div class="plan-mini ${p.badge==='best'?'best':''}"><div class="pn">${esc(p[LANG])}</div><div class="pp">${esc(p.price)}</div>${CONTACT_CONFIG.localOnlyMode ? '' : `<div class="pa">${esc(u.altRef)} ${esc(p.alt_price)}</div>`}<div class="pd">${esc(p['dur_'+LANG])}</div></div>`).join('')}</div>
         <div class="cta-box">${esc(s.cta)}</div></div>`;
     } else {
       body = `<div><div class="kicker">${esc(s.k)}</div><div class="slide-title">${esc(s.t)}</div>
@@ -251,9 +520,22 @@
     renderSlide();
   }
 
-  function setLang(lang) {
-    LANG = DATA.ui[lang] ? lang : 'ar';
-    localStorage.setItem('siteLang_pocketscan_local', LANG);
+  function setMarket(m) {
+    if (CONTACT_CONFIG.localOnlyMode) { MARKET = 'dzd'; renderPlansSection(); renderSlide(); return; }
+    MARKET = m === 'dzd' ? 'dzd' : 'usd';
+    localStorage.setItem('siteMarket_' + DATA.slug, MARKET);
+    renderPlansSection();
+    renderSlide();
+  }
+
+  function setLang(lang, autoMarket = false) {
+    LANG = DATA.ui[lang] ? lang : 'en';
+    localStorage.setItem('siteLang_' + DATA.slug, LANG);
+    if (CONTACT_CONFIG.localOnlyMode) {
+      MARKET = 'dzd';
+    } else if (autoMarket && !localStorage.getItem('siteMarket_' + DATA.slug)) {
+      MARKET = LANG === 'ar' ? 'dzd' : 'usd';
+    }
     document.documentElement.lang = LANG;
     document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
@@ -261,10 +543,6 @@
     document.getElementById('dlPptx').textContent = '⬇ ' + u.downloadPptx;
     document.getElementById('fsBtn').textContent = '⛶ ' + u.fullscreen;
     if (document.getElementById('slideHint')) document.getElementById('slideHint').textContent = u.slideHint;
-    if (document.getElementById('orderTop')) {
-      document.getElementById('orderTop').textContent = u.orderBtn;
-      document.getElementById('orderTop').href = mailHref(LANG);
-    }
     if (document.getElementById('openDeckBtn')) document.getElementById('openDeckBtn').textContent = '↗ ' + u.openDeck;
     if (document.getElementById('backBtn')) document.getElementById('backBtn').textContent = u.back;
     if (document.getElementById('heroBadge')) document.getElementById('heroBadge').textContent = u.offlineBadge;
@@ -273,27 +551,48 @@
     if (document.getElementById('apkHeroTxt')) document.getElementById('apkHeroTxt').textContent = u.apkBtn;
     if (document.getElementById('apkTopTxt')) document.getElementById('apkTopTxt').textContent = u.apkBtn;
     if (document.getElementById('apkNote')) document.getElementById('apkNote').textContent = u.apkNote.replace('{size}', DATA.apkSize);
-    if (document.getElementById('orderHero')) {
-      document.getElementById('orderHero').textContent = u.orderBtn;
-      document.getElementById('orderHero').href = mailHref(LANG);
+    if (document.getElementById('shaLine')) {
+      document.getElementById('shaLine').textContent = CONTACT_CONFIG.apkSha256
+        ? `${u.shaLabel}: ${CONTACT_CONFIG.apkSha256}`
+        : u.shaPending;
+    }
+    if (document.getElementById('trustRow')) {
+      document.getElementById('trustRow').innerHTML = u.trustItems.split('|').map(x => `<span class="trust-chip">✓ ${esc(x)}</span>`).join('');
+    }
+    if (document.getElementById('compareBox')) {
+      document.getElementById('compareBox').innerHTML = `<strong>${esc(u.compareLabel)}</strong> ${esc(DATA.comparison[LANG])}`;
     }
     if (document.getElementById('featTitle')) document.getElementById('featTitle').textContent = u.featuresTitle;
     if (document.getElementById('featGrid')) {
       document.getElementById('featGrid').innerHTML = DATA.features[LANG].map(([t,d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
     }
     if (document.getElementById('plansTitle')) document.getElementById('plansTitle').textContent = u.plansTitle;
-    if (document.getElementById('plansGrid')) {
-      document.getElementById('plansGrid').innerHTML = DATA.plans.map(p => `<div class="card ${p.id==='lifetime'?'best-card':''}"><h3>${esc(p[LANG])}</h3><div class="price">${esc(p.price)}</div><p>${esc(p['dur_'+LANG])}</p></div>`).join('');
+    if (document.getElementById('plansSub')) document.getElementById('plansSub').textContent = u.plansSub;
+    if (document.getElementById('mktUsd')) document.getElementById('mktUsd').textContent = u.marketUsd;
+    if (document.getElementById('mktDzd')) document.getElementById('mktDzd').textContent = u.marketDzd;
+    if (document.getElementById('bundleKicker')) document.getElementById('bundleKicker').textContent = u.bundleKicker;
+    if (document.getElementById('bundleTitle')) document.getElementById('bundleTitle').textContent = u.bundleTitle;
+    if (document.getElementById('bundleDesc')) document.getElementById('bundleDesc').textContent = u.bundleDesc;
+    const bundleCta = document.getElementById('bundleCta');
+    if (bundleCta) {
+      bundleCta.textContent = u.bundleCta;
+      bundleCta.href = withUtm(DATA.bundleUrl);
     }
     if (document.getElementById('howTitle')) document.getElementById('howTitle').textContent = u.howTitle;
     if (document.getElementById('howList')) document.getElementById('howList').innerHTML = u.howSteps;
     if (document.getElementById('ftPrivacy')) document.getElementById('ftPrivacy').textContent = u.privacy;
-    if (document.getElementById('ftAllApps')) document.getElementById('ftAllApps').textContent = u.allApps;
+    const ftAll = document.getElementById('ftAllApps');
+    if (ftAll) {
+      ftAll.textContent = u.allApps;
+      ftAll.href = withUtm(DATA.hubUrl);
+    }
     if (document.getElementById('ftNote')) document.getElementById('ftNote').textContent = u.footerNote;
+    renderPlansSection();
     renderSlide();
   }
 
-  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  document.querySelectorAll('.markets button').forEach(b => b.addEventListener('click', () => setMarket(b.dataset.market)));
   document.getElementById('prevBtn').onclick = () => go(IDX - 1);
   document.getElementById('nextBtn').onclick = () => go(IDX + 1);
   document.getElementById('fsBtn').onclick = () => {
@@ -312,7 +611,7 @@
     const dx = e.changedTouches[0].screenX - tx;
     if (Math.abs(dx) > 45) go((dx < 0) ^ (LANG === 'ar') ? IDX + 1 : IDX - 1);
   }, {passive:true});
-  setLang(LANG);
+  setLang(LANG, false);
     </script>
 </body>
 </html>
