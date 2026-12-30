@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PocketScan Local — Zero-Login, Offline PDF Scanner for Android</title>
+  <style>
+    :root {
+      --bg: #0b1113;
+      --surface: #121c1f;
+      --border: #22353b;
+      --primary: #5eead4;
+      --primary-deep: #0f766e;
+      --text: #eef5f4;
+      --muted: #9eb3b0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 48px; }
+    header img { width: 44px; height: 44px; border-radius: 11px; }
+    header .brand { font-weight: 800; font-size: 1.15rem; }
+    .hero { text-align: center; padding: 12px 0 36px; }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.25);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .lead { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+    .btn-primary { background: var(--primary); color: #062523; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 40px 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--primary); }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    h2 { font-size: 1.45rem; margin: 40px 0 14px; text-align: center; }
+    .price { font-size: 1.4rem; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
+    .steps { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .steps ol { padding-left: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="logo.png" alt="PocketScan Local logo" />
+      <div class="brand">PocketScan Local</div>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Offline-first &bull; No Login &bull; No Ads &bull; No Watermarks</div>
+      <h1>Scan documents cleanly.<br />Keep every PDF on your phone.</h1>
+      <p class="lead">
+        A fast, privacy-first Android scanner built for receipts, IDs, contracts, and notes.
+        Zero cloud uploads, zero camera permission required, and personal offline license keys.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#download">Download Android APK (v1.0.0)</a>
+        <a class="btn btn-outline" href="mailto:touat.mustapha001@gmail.com?subject=PocketScan%20Local%20Pro%20License%20Request&body=Hello%2C%0A%0AI%20would%20like%20to%20order%20PocketScan%20Local%20Pro.%0APlan%3A%20Monthly%20%2F%20Quarterly%20%2F%20Yearly%20%2F%20Lifetime%0ADevice%20Code%3A%20(paste%20from%20app)%0A%0APlease%20reply%20with%20your%20RIP%20payment%20details.">Order Pro License by Email</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Free Forever Core</h3>
+        <p>Unlimited clean, watermark-free multi-page PDF scans, 4 core folders, rename &amp; instant share.</p>
+      </div>
+      <div class="card">
+        <h3>On-Device OCR Search</h3>
+        <p>Find words inside scanned receipts &amp; contracts locally in under 1 second with zero cloud uploads.</p>
+      </div>
+      <div class="card">
+        <h3>Zero Camera Permission</h3>
+        <p>Uses Google Play Services ML Kit Document Scanner — your manifest declares no CAMERA permission.</p>
+      </div>
+      <div class="card">
+        <h3>Biometric &amp; ZIP Export</h3>
+        <p>Protect sensitive IDs with fingerprint/PIN and export batches cleanly as ZIP or CSV index.</p>
+      </div>
+    </section>
+
+    <h2>Pro License Plans (RIP / Bank Transfer)</h2>
+    <section class="grid">
+      <div class="card">
+        <h3>Monthly</h3>
+        <div class="price">300 DZD</div>
+        <p>30-day personal license key</p>
+      </div>
+      <div class="card">
+        <h3>Quarterly</h3>
+        <div class="price">750 DZD</div>
+        <p>90-day personal license key</p>
+      </div>
+      <div class="card">
+        <h3>Yearly</h3>
+        <div class="price">2,500 DZD</div>
+        <p>365-day personal license key</p>
+      </div>
+      <div class="card">
+        <h3>Lifetime</h3>
+        <div class="price">5,000 DZD</div>
+        <p>One-time personal key &bull; never expires</p>
+      </div>
+    </section>
+
+    <section class="steps" id="download">
+      <h3 style="margin-bottom: 10px; color: var(--primary);">How ordering &amp; activation works</h3>
+      <ol>
+        <li>Download and install the signed Android APK (link to GitHub Release: <em>replace with your release APK URL</em>).</li>
+        <li>Open PocketScan Local &rarr; tap <strong>Pro</strong> &rarr; select your plan &rarr; tap <strong>Send Email to Order</strong> (your unique Device Code is included automatically).</li>
+        <li>We reply by email with our <strong>RIP / payment details</strong>.</li>
+        <li>Once payment is verified, we email your <strong>unique signed license key</strong> (<code>PS1.&hellip;</code>).</li>
+        <li>Paste the key into the app and tap <strong>Activate</strong> &mdash; works 100% offline!</li>
+      </ol>
+      <p style="margin-top: 12px; font-size: 0.88rem; color: var(--muted);">
+        When an update is released, the app notifies you automatically (via <code>update.json</code>) and we also send an email announcement. Installing a newer APK over the old one keeps all your scans and active license safe.
+      </p>
+    </section>
+
+    <footer>
+      PocketScan Local &bull; <a href="privacy.html">Privacy Policy</a> &bull;
+      <a href="update.json">update.json</a> &bull;
+      <a href="mailto:touat.mustapha001@gmail.com">touat.mustapha001@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

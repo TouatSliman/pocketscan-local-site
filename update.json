@@ -1,0 +1,8 @@
+{
+  "latestVersion": "1.0.0",
+  "latestBuild": 1,
+  "downloadUrl": "https://touatsliman.github.io/pocketscan-local-site/#download",
+  "releaseNotes": "Initial release with offline PDF scanning, OCR search, custom folders, ZIP/CSV export, and Ed25519 license keys.",
+  "forceUpdate": false,
+  "publishedAt": "2026-12-29"
+}
